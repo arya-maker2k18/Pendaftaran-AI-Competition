@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Engineering Competition 2026</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #F9F9FB;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .container {
+            background: #FFFFFF;
+            border-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 580px;
+            padding: 48px 44px;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .logo svg {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        .logo-text h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1A1A1A;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+        }
+
+        .logo-text span {
+            font-size: 11px;
+            font-weight: 400;
+            color: #888;
+            letter-spacing: 0.5px;
+        }
+
+        .divider-line {
+            width: 100%;
+            height: 1px;
+            background: #EEEEEE;
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #444;
+            margin-bottom: 6px;
+        }
+
+        label .required {
+            color: #C62828;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="tel"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #E0E0E0;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background: #FAFAFA;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #B0B0B0;
+            background: #FFF;
+            box-shadow: 0 0 0 2px rgba(0,0,0,0.03);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #C0C0C0;
+            font-weight: 300;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+            cursor: pointer;
+        }
+
+        .row {
+            display: flex;
+            gap: 14px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #999;
+            margin-top: -14px;
+            margin-bottom: 16px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background: #1A1A1A;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit:hover {
+            background: #333;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 11px;
+            color: #BBB;
+            letter-spacing: 0.3px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: #FFF;
+            border-radius: 4px;
+            padding: 36px 32px;
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+        }
+
+        .modal .modal-icon {
+            font-size: 40px;
+            margin-bottom: 14px;
+        }
+
+        .modal h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1A1A1A;
+            margin-bottom: 8px;
+        }
+
+        .modal p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .modal .btn-close {
+            padding: 10px 32px;
+            background: #1A1A1A;
+            color: #FFF;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .modal .btn-close:hover {
+            background: #333;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 32px 20px;
+            }
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .logo-text h3 {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="header">
+            <div class="logo">
+                <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="44" height="44" rx="4" fill="#FAFAFA"/>
+                    <path d="M12 28V16L18 22L12 28Z" fill="#C62828" opacity="0.9"/>
+                    <path d="M20 28V16L26 22L20 28Z" fill="#1A1A1A" opacity="0.85"/>
+                    <path d="M28 28V16L34 22L28 28Z" fill="#C62828" opacity="0.7"/>
+                    <line x1="10" y1="30" x2="36" y2="30" stroke="#E0E0E0" stroke-width="0.8"/>
+                </svg>
+                <div class="logo-text">
+                    <h3>AI Engineering Competition</h3>
+                    <span>2026 • Registration</span>
+                </div>
+            </div>
+            <div class="divider-line"></div>
+        </div>
+
+        <form id="registrationForm">
+            
+            <div class="section-title">Informasi Peserta</div>
+
+            <div class="form-group">
+                <label for="nama">Nama Lengkap <span class="required">*</span></label>
+                <input type="text" id="nama" name="nama" placeholder="Masukkan nama ketua atau individu" required>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label for="jenis">Jenis Pendaftaran <span class="required">*</span></label>
+                    <select id="jenis" name="jenis" required>
+                        <option value="">Pilih</option>
+                        <option value="individu">Individu</option>
+                        <option value="tim">Tim</option>
+                    </select>
+                </div>
+                <div class="form-group hidden" id="jumlahAnggotaGroup">
+                    <label for="jumlahAnggota">Jumlah Anggota <span class="required">*</span></label>
+                    <select id="jumlahAnggota" name="jumlahAnggota">
+                        <option value="">Pilih</option>
+                        <option value="2">2 Orang</option>
+                        <option value="3">3 Orang</option>
+                        <option value="4">4 Orang</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label for="umur">Umur <span class="required">*</span></label>
+                    <input type="number" id="umur" name="umur" placeholder="14 - 30" min="14" max="30" required>
+                </div>
+                <div class="form-group">
+                    <label for="pendidikan">Pendidikan Terakhir <span class="required">*</span></label>
+                    <input type="text" id="pendidikan" name="pendidikan" placeholder="Contoh: SMA / S1" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="alamat">Alamat <span class="required">*</span></label>
+                <textarea id="alamat" name="alamat" placeholder="Masukkan alamat lengkap" required></textarea>
+            </div>
+
+            <div class="section-title">Kontak</div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label for="nomor">Nomor Aktif (WA)</label>
+                    <input type="tel" id="nomor" name="nomor" placeholder="08xxxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Aktif</label>
+                    <input type="email" id="email" name="email" placeholder="contoh@email.com">
+                </div>
+            </div>
+            <p class="hint">*Minimal isi salah satu kontak (boleh keduanya)</p>
+
+            <div class="section-title">Kategori Lomba</div>
+
+            <div class="form-group">
+                <label for="kategori">Pilih Kategori <span class="required">*</span></label>
+                <select id="kategori" name="kategori" required>
+                    <option value="">Pilih kategori</option>
+                    <option value="Smart Assistant">Smart Assistant</option>
+                    <option value="Smart Agriculture">Smart Agriculture</option>
+                    <option value="Smart City">Smart City</option>
+                    <option value="Social Impact AI">Social Impact AI</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-submit">KIRIM PENDAFTARAN</button>
+        </form>
+
+        <p class="footer-note">AI Engineering Competition 2026 • Spesial 17 Agustus</p>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-icon" id="modalIcon"></div>
+            <h2 id="modalTitle"></h2>
+            <p id="modalMessage"></p>
+            <button class="btn-close" onclick="closeModal()">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // ENDPOINT FORMSPREE
+        // ============================================
+        const FORMSPREE_URL = 'https://formspree.io/f/xeebvbow';
+        
+        const kuotaMax = 50;
+        const tanggalMulai = new Date('2026-07-15T00:00:00');
+        const tanggalSelesai = new Date('2026-08-25T23:59:59');
+
+        function showModal(icon, title, message) {
+            document.getElementById('modalIcon').textContent = icon;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        const jenisSelect = document.getElementById('jenis');
+        const jumlahAnggotaGroup = document.getElementById('jumlahAnggotaGroup');
+        const jumlahAnggotaSelect = document.getElementById('jumlahAnggota');
+
+        jenisSelect.addEventListener('change', function() {
+            if (this.value === 'tim') {
+                jumlahAnggotaGroup.classList.remove('hidden');
+                jumlahAnggotaSelect.setAttribute('required', 'required');
+            } else {
+                jumlahAnggotaGroup.classList.add('hidden');
+                jumlahAnggotaSelect.removeAttribute('required');
+                jumlahAnggotaSelect.value = '';
+            }
+        });
+
+        function validasiKontak() {
+            const nomor = document.getElementById('nomor').value.trim();
+            const email = document.getElementById('email').value.trim();
+            return nomor !== '' || email !== '';
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            if (!validasiKontak()) {
+                showModal('⚠️', 'Kontak Diperlukan', 'Harap isi minimal Nomor Aktif atau Email Aktif.');
+                return;
+            }
+
+            const umur = parseInt(document.getElementById('umur').value);
+            if (umur < 14 || umur > 30) {
+                showModal('⚠️', 'Umur Tidak Valid', 'Peserta harus berumur 14 – 30 tahun.');
+                return;
+            }
+
+            if (jenisSelect.value === 'tim' && jumlahAnggotaSelect.value === '') {
+                showModal('⚠️', 'Data Tim', 'Pilih jumlah anggota tim.');
+                return;
+            }
+
+            const sekarang = new Date();
+            if (sekarang < tanggalMulai) {
+                showModal('⏳', 'Belum Waktunya', 'Pendaftaran dibuka mulai 15 Juli 2026.');
+                return;
+            }
+            if (sekarang > tanggalSelesai) {
+                showModal('📅', 'Pendaftaran Ditutup', 'Periode pendaftaran telah berakhir pada 25 Agustus 2026.');
+                return;
+            }
+
+            const nama = document.getElementById('nama').value.trim();
+            const jenis = jenisSelect.value;
+            const jumlah = jenis === 'tim' ? jumlahAnggotaSelect.value : '1';
+            const pendidikan = document.getElementById('pendidikan').value.trim();
+            const alamat = document.getElementById('alamat').value.trim();
+            const nomor = document.getElementById('nomor').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const kategori = document.getElementById('kategori').value;
+
+            const formData = new FormData();
+            formData.append('nama', nama);
+            formData.append('jenis', jenis);
+            formData.append('jumlah', jumlah);
+            formData.append('umur', umur);
+            formData.append('pendidikan', pendidikan);
+            formData.append('alamat', alamat);
+            formData.append('nomor', nomor);
+            formData.append('email', email);
+            formData.append('kategori', kategori);
+
+            try {
+                const response = await fetch(FORMSPREE_URL, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const kontakInfo = nomor && email ? 'nomor WhatsApp dan email' : (nomor ? 'nomor WhatsApp' : 'email');
+                    showModal('✓', 'Pendaftaran Berhasil', 
+                        `${nama}, pendaftaran kamu untuk kategori "${kategori}" telah diterima. Silakan periksa ${kontakInfo} kamu untuk surat undangan.`);
+                    this.reset();
+                    jumlahAnggotaGroup.classList.add('hidden');
+                } else {
+                    showModal('❌', 'Gagal', 'Terjadi kesalahan saat mengirim data. Coba lagi nanti.');
+                }
+            } catch (error) {
+                showModal('❌', 'Kesalahan', 'Gagal terhubung ke server. Periksa koneksi internet kamu.');
+                console.error('Error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
